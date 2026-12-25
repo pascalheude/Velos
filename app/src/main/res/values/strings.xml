@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VELOS</string>
+    <string name="app_banner">VELOS — version %1$s</string>
+    <string name="import">Importer</string>
+    <string name="settings">Paramètres</string>
+    <string name="start">Démarrer</string>
+    <string name="stop">Arrêter</string>
+    <string name="settings_title">Paramètres</string>
+    <string name="frequency">FRÉQUENCE (Hz)</string>
+    <string name="warning_time">TEMPS DE PRÉVENANCE (s)</string>
+    <string name="max_speed">VITESSE MAXIMALE (km/h)</string>
+    <string name="corridor">COULOIR (m)</string>
+    <string name="maintain_time">TEMPS DE MAINTIEN (s)</string>
+    <string name="cancel">Annuler</string>
+    <string name="save">Enregistrer</string>
+    <string name="restart_message">Redémarrer l’application pour prendre en compte le nouveau fichier des radars</string>
+    <string name="import_success">Importation réussie. Redémarrer l’application pour prendre en compte le nouveau fichier des radars</string>
+    <string name="import_error">Erreur d’importation : %1$s</string>
+    <string name="field_empty">champ vide</string>
+    <string name="invalid_csv">format CSV invalide</string>
+    <string name="overlay_speed_description">Limite de vitesse %1$d km/h</string>
+    <string name="overlay_type_description">Type de radar %1$d</string>
+    <string name="notification_channel_name">Détection des radars</string>
+    <string name="notification_title">VELOS est actif</string>
+    <string name="notification_text">La détection des radars est en cours</string>
+    <string name="overlay_permission_required">Autorise la superposition pour afficher les alertes</string>
+    <string name="location_permission_required">Autorise la localisation pour détecter les radars</string>
+    <string name="database_missing">Importe d’abord un fichier de radars</string>
+</resources>
