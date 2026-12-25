@@ -49,6 +49,12 @@ En ligne de commande, depuis la racine du projet :
 ./gradlew :app:assembleDebug
 ```
 
+Pour exécuter les tests unitaires :
+
+```bash
+./gradlew :app:testDebugUnitTest
+```
+
 ## 5. Installer et configurer l’application sur le téléphone
 
 1. Installer l’APK debug sur le téléphone.
