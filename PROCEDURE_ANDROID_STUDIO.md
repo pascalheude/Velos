@@ -4,13 +4,13 @@
 
 - Android Studio Rabbit 3 ou version ultérieure.
 - JDK 17.
-- Android SDK Platform 36.
+- Android SDK Platform 36 et Build Tools 36.0.0.
 - Un téléphone Android 8.0 (API 26) ou supérieur pour les tests.
 
 Le projet utilise :
 
-- Gradle 8.14.3 via le wrapper inclus ;
-- Android Gradle Plugin 8.13.0 ;
+- Gradle 9.6.0 via le wrapper inclus ;
+- Android Gradle Plugin 9.5.3 ;
 - `compileSdk 36` ;
 - `targetSdk 36` ;
 - `minSdk 26`.
@@ -23,7 +23,7 @@ Le projet utilise :
 4. Sélectionner le dossier du dépôt cloné `Velos`, celui qui contient `settings.gradle`.
 5. Laisser Android Studio synchroniser le projet avec Gradle.
 6. Si la synchronisation ne démarre pas automatiquement, choisir **File > New > Sync Project with Gradle Files**.
-7. Si Android Studio demande l’emplacement du SDK, choisir **Configure > SDK Manager**, installer la plateforme Android 36, puis indiquer ce dossier dans **File > Project Structure > SDK Location**.
+7. Si Android Studio demande l’emplacement du SDK, choisir **Configure > SDK Manager**, installer la plateforme Android 36 et les Build Tools 36.0.0, puis indiquer ce dossier dans **File > Project Structure > SDK Location**.
 
 ## 3. Structure du projet
 
@@ -47,6 +47,12 @@ En ligne de commande, depuis la racine du projet :
 
 ```bash
 ./gradlew :app:assembleDebug
+```
+
+Pour exécuter les tests unitaires :
+
+```bash
+./gradlew :app:testDebugUnitTest
 ```
 
 ## 5. Installer et configurer l’application sur le téléphone
