@@ -20,5 +20,5 @@ La procédure complète d’installation, de configuration des permissions et de
 - `targetSdk 36`
 - `minSdk 26`
 - Java 17
-- Gradle 8.14.3
-- Android Gradle Plugin 8.13.0
+- Gradle 9.6.0
+- Android Gradle Plugin 9.5.3
