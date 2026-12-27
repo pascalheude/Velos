@@ -1,4 +1,4 @@
-package com.pascalheude.velos.params;
+package com.assistanceinformatiquetoulouse.velos.params;
 
 import org.junit.Test;
 

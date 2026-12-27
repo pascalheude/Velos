@@ -27,7 +27,7 @@ Le projet utilise :
 
 ## 3. Structure du projet
 
-- `app/src/main/java/com/pascalheude/velos/` : code source Java modulaire.
+- `velos` : code source Java modulaire.
 - `app/src/main/res/` : layouts, couleurs, textes et drawable de l’application.
 - `app/src/main/AndroidManifest.xml` : activités, service, permissions et type de service de premier plan.
 - `app/build.gradle` : configuration du module application.

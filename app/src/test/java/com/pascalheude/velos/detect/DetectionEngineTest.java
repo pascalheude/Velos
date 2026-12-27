@@ -1,8 +1,8 @@
-package com.pascalheude.velos.detect;
+package com.assistanceinformatiquetoulouse.velos.detect;
 
-import com.pascalheude.velos.data.Radar;
-import com.pascalheude.velos.geo.GeoPosition;
-import com.pascalheude.velos.params.AppParameters;
+import com.assistanceinformatiquetoulouse.velos.data.Radar;
+import com.assistanceinformatiquetoulouse.velos.geo.GeoPosition;
+import com.assistanceinformatiquetoulouse.velos.params.AppParameters;
 
 import org.junit.Test;
 

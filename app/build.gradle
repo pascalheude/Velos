@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.pascalheude.velos'
-    compileSdk 36
+    namespace 'com.assistanceinformatiquetoulouse.velos'
+    compileSdk 37
 
     defaultConfig {
-        applicationId "com.pascalheude.velos"
+        applicationId "com.assistanceinformatiquetoulouse.velos"
         minSdk 26
         targetSdk 36
         versionCode 1
@@ -33,4 +33,5 @@ android {
 
 dependencies {
     testImplementation 'junit:junit:4.13.2'
+    implementation 'androidx.core:core:1.20.0'
 }

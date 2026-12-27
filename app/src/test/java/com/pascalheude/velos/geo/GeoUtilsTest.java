@@ -1,4 +1,4 @@
-package com.pascalheude.velos.geo;
+package com.assistanceinformatiquetoulouse.velos.geo;
 
 import org.junit.Test;
 
