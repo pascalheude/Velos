@@ -32,7 +32,6 @@ import com.assistanceinformatiquetoulouse.velos.params.AppParameters;
 import com.assistanceinformatiquetoulouse.velos.ui.RadarTypeIconView;
 import com.assistanceinformatiquetoulouse.velos.ui.SpeedLimitView;
 
-import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -137,11 +136,10 @@ public final class DetectionService extends Service {
                 location.getLatitude(), location.getLongitude(), timeMillis);
         mainHandler.post(() -> {
             VelosApplication application = (VelosApplication) getApplication();
-            List<Radar> radars = application.getRadarRepository().getRadars();
             DetectionResult result = engine.process(
-                    current, radars, application.getParameters());
+                    current, application.getRadarRepository().getRadars(), application.getParameters());
             updateAlert(result);
-            sendTelemetry(current, result, radars);
+            sendTelemetry(current, result);
         });
     }
 
@@ -167,25 +165,14 @@ public final class DetectionService extends Service {
         }
     }
 
-    private void sendTelemetry(GeoPosition current, DetectionResult result, List<Radar> radars) {
-        int selectedRadarIndex = -1;
-        Radar selected = result.getSelectedRadar();
-        if (selected != null) {
-            for (int i = 0; i < radars.size(); i++) {
-                if (radars.get(i).sameRadar(selected)) {
-                    selectedRadarIndex = i;
-                    break;
-                }
-            }
-        }
-
+    private void sendTelemetry(GeoPosition current, DetectionResult result) {
         Intent intent = new Intent(ACTION_TELEMETRY_CHANGED);
         intent.setPackage(getPackageName());
         intent.putExtra(EXTRA_LATITUDE, current.getLatitude());
         intent.putExtra(EXTRA_LONGITUDE, current.getLongitude());
         intent.putExtra(EXTRA_INSTANT_SPEED_KMH, result.getInstantSpeedKmh());
         intent.putExtra(EXTRA_CAP_DEGREES, result.getCapDegrees());
-        intent.putExtra(EXTRA_SELECTED_RADAR_INDEX, selectedRadarIndex);
+        intent.putExtra(EXTRA_SELECTED_RADAR_INDEX, result.getIndexSelectedRadar());
         sendBroadcast(intent);
     }
 

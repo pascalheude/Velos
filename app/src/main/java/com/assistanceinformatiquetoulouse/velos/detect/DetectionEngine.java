@@ -29,6 +29,7 @@ public final class DetectionEngine {
         }
         return new DetectionResult(
                 selection == null ? null : selection.radar,
+                selection == null ? -1 : selection.index,
                 selection == null ? 0 : selection.distance,
                 instantSpeed,
                 filteredSpeed,
@@ -92,8 +93,10 @@ public final class DetectionEngine {
         double maximumPerpendicular = parameters.getCorridorMeters() / 2.0;
         double currentLatitudeRad = Math.toRadians(current.getLatitude());
         Radar selected = null;
+        int selectedIndex = -1;
         double selectedDistance = Double.MAX_VALUE;
-        for (Radar radar : radars) {
+        for (int i = 0; i < radars.size(); i++) {
+            Radar radar = radars.get(i);
             double distance = GeoUtils.haversineDistanceMeters(
                     current.getLatitude(), current.getLongitude(),
                     radar.getLatitude(), radar.getLongitude());
@@ -113,10 +116,11 @@ public final class DetectionEngine {
             }
             if (distance < selectedDistance) {
                 selected = radar;
+                selectedIndex = i;
                 selectedDistance = distance;
             }
         }
-        return selected == null ? null : new Selection(selected, selectedDistance);
+        return selected == null ? null : new Selection(selected, selectedDistance, selectedIndex);
     }
 
     private boolean samePosition(GeoPosition first, GeoPosition second) {
@@ -127,10 +131,12 @@ public final class DetectionEngine {
     private static final class Selection {
         private final Radar radar;
         private final double distance;
+        private final int index;
 
-        private Selection(Radar radar, double distance) {
+        private Selection(Radar radar, double distance, int index) {
             this.radar = radar;
             this.distance = distance;
+            this.index = index;
         }
     }
 }
