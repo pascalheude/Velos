@@ -32,6 +32,7 @@ import com.assistanceinformatiquetoulouse.velos.params.AppParameters;
 import com.assistanceinformatiquetoulouse.velos.ui.RadarTypeIconView;
 import com.assistanceinformatiquetoulouse.velos.ui.SpeedLimitView;
 
+import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -40,6 +41,13 @@ import java.util.concurrent.TimeUnit;
 public final class DetectionService extends Service {
     public static final String ACTION_STATE_CHANGED =
             "com.assistanceinformatiquetoulouse.velos.action.DETECTION_STATE_CHANGED";
+    public static final String ACTION_TELEMETRY_CHANGED =
+            "com.assistanceinformatiquetoulouse.velos.action.TELEMETRY_CHANGED";
+    public static final String EXTRA_LATITUDE = "latitude";
+    public static final String EXTRA_LONGITUDE = "longitude";
+    public static final String EXTRA_INSTANT_SPEED_KMH = "instant_speed_kmh";
+    public static final String EXTRA_CAP_DEGREES = "cap_degrees";
+    public static final String EXTRA_SELECTED_RADAR_INDEX = "selected_radar_index";
     private static final String CHANNEL_ID = "velos_detection";
     private static final int NOTIFICATION_ID = 1;
     private static volatile boolean running;
@@ -129,9 +137,11 @@ public final class DetectionService extends Service {
                 location.getLatitude(), location.getLongitude(), timeMillis);
         mainHandler.post(() -> {
             VelosApplication application = (VelosApplication) getApplication();
+            List<Radar> radars = application.getRadarRepository().getRadars();
             DetectionResult result = engine.process(
-                    current, application.getRadarRepository().getRadars(), application.getParameters());
+                    current, radars, application.getParameters());
             updateAlert(result);
+            sendTelemetry(current, result, radars);
         });
     }
 
@@ -155,6 +165,28 @@ public final class DetectionService extends Service {
                 currentSpeedText.setText(formatSpeed(result.getInstantSpeedKmh()));
             }
         }
+    }
+
+    private void sendTelemetry(GeoPosition current, DetectionResult result, List<Radar> radars) {
+        int selectedRadarIndex = -1;
+        Radar selected = result.getSelectedRadar();
+        if (selected != null) {
+            for (int i = 0; i < radars.size(); i++) {
+                if (radars.get(i).sameRadar(selected)) {
+                    selectedRadarIndex = i;
+                    break;
+                }
+            }
+        }
+
+        Intent intent = new Intent(ACTION_TELEMETRY_CHANGED);
+        intent.setPackage(getPackageName());
+        intent.putExtra(EXTRA_LATITUDE, current.getLatitude());
+        intent.putExtra(EXTRA_LONGITUDE, current.getLongitude());
+        intent.putExtra(EXTRA_INSTANT_SPEED_KMH, result.getInstantSpeedKmh());
+        intent.putExtra(EXTRA_CAP_DEGREES, result.getCapDegrees());
+        intent.putExtra(EXTRA_SELECTED_RADAR_INDEX, selectedRadarIndex);
+        sendBroadcast(intent);
     }
 
     // REQ_APP_2.2.3_002

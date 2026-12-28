@@ -27,4 +27,9 @@
     <string name="overlay_permission_required">Autorise la superposition pour afficher les alertes</string>
     <string name="location_permission_required">Autorise la localisation pour détecter les radars</string>
     <string name="database_missing">Importe d’abord un fichier de radars</string>
+    <string name="position_courante">Position courante</string>
+    <string name="vitesse_instantane">Vitesse instantanée</string>
+    <string name="cap">Cap</string>
+    <string name="radar_selectionne">Radar sélectionné</string>
+    <string name="no_radar_selected">aucun</string>
 </resources>

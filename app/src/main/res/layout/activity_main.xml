@@ -76,4 +76,50 @@
         android:layout_marginTop="12dp"
         android:text="@string/stop" />
 
+    <LinearLayout
+        android:id="@+id/telemetry_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/position_courante"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/position_courante"
+            android:textColor="@color/medium_gray"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/vitesse_instantane"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/vitesse_instantane"
+            android:textColor="@color/medium_gray"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/cap"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/cap"
+            android:textColor="@color/medium_gray"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/radar_selectionne"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/radar_selectionne"
+            android:textColor="@color/medium_gray"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+
 </LinearLayout>

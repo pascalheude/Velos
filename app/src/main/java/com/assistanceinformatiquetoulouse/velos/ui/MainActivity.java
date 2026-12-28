@@ -11,7 +11,9 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.view.View;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -28,6 +30,7 @@ import com.assistanceinformatiquetoulouse.velos.service.DetectionService;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public final class MainActivity extends Activity {
     private static final int REQUEST_IMPORT = 1;
@@ -37,6 +40,11 @@ public final class MainActivity extends Activity {
     private TextView copyright;
     private TextView email;
     private TextView giturl;
+    private LinearLayout telemetryContainer;
+    private TextView positionCourante;
+    private TextView vitesseInstantane;
+    private TextView cap;
+    private TextView radarSelectionne;
     private Button importButton;
     private Button settingsButton;
     private Button startButton;
@@ -44,11 +52,39 @@ public final class MainActivity extends Activity {
     private RadarRepository repository;
     private boolean importInProgress;
     private boolean restartRequired;
+    private boolean detectionRequested;
 
     private final BroadcastReceiver detectionStateReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
             updateButtons();
+        }
+    };
+
+    private final BroadcastReceiver telemetryReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (!DetectionService.isRunning()) {
+                return;
+            }
+            double latitude = intent.getDoubleExtra(DetectionService.EXTRA_LATITUDE, 0);
+            double longitude = intent.getDoubleExtra(DetectionService.EXTRA_LONGITUDE, 0);
+            double instantSpeed = intent.getDoubleExtra(
+                    DetectionService.EXTRA_INSTANT_SPEED_KMH, 0);
+            double capDegrees = intent.getDoubleExtra(DetectionService.EXTRA_CAP_DEGREES, 0);
+            int selectedRadarIndex = intent.getIntExtra(
+                    DetectionService.EXTRA_SELECTED_RADAR_INDEX, -1);
+
+            positionCourante.setText(getString(R.string.position_courante) + " : "
+                    + String.format(Locale.getDefault(), "%.6f, %.6f", latitude, longitude));
+            vitesseInstantane.setText(getString(R.string.vitesse_instantane) + " : "
+                    + String.format(Locale.getDefault(), "%.1f km/h", instantSpeed));
+            cap.setText(getString(R.string.cap) + " : "
+                    + String.format(Locale.getDefault(), "%.1f°", capDegrees));
+            radarSelectionne.setText(getString(R.string.radar_selectionne) + " : "
+                    + (selectedRadarIndex >= 0
+                    ? String.valueOf(selectedRadarIndex)
+                    : getString(R.string.no_radar_selected)));
         }
     };
 
@@ -69,6 +105,12 @@ public final class MainActivity extends Activity {
         settingsButton = findViewById(R.id.settings_button);
         startButton = findViewById(R.id.start_button);
         stopButton = findViewById(R.id.stop_button);
+        telemetryContainer = findViewById(R.id.telemetry_container);
+        positionCourante = findViewById(R.id.position_courante);
+        vitesseInstantane = findViewById(R.id.vitesse_instantane);
+        cap = findViewById(R.id.cap);
+        radarSelectionne = findViewById(R.id.radar_selectionne);
+        detectionRequested = DetectionService.isRunning();
         // REQ_APP_3.1.2_006
         importButton.setOnClickListener(view -> openCsvPicker());
         // REQ_APP_3.1.2_001
@@ -90,6 +132,12 @@ public final class MainActivity extends Activity {
                     ContextCompat.RECEIVER_NOT_EXPORTED
             );
         }
+        ContextCompat.registerReceiver(
+                this,
+                telemetryReceiver,
+                new IntentFilter(DetectionService.ACTION_TELEMETRY_CHANGED),
+                ContextCompat.RECEIVER_NOT_EXPORTED
+        );
         updateButtons();
     }
 
@@ -101,6 +149,7 @@ public final class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        unregisterReceiver(telemetryReceiver);
         unregisterReceiver(detectionStateReceiver);
         super.onDestroy();
     }
@@ -122,6 +171,8 @@ public final class MainActivity extends Activity {
             startButton.setEnabled(!running && hasDatabase && !restartRequired && !importInProgress);
             stopButton.setEnabled(running);
         }
+        boolean showTelemetry = detectionRequested && running;
+        telemetryContainer.setVisibility(showTelemetry ? View.VISIBLE : View.GONE);
     }
 
     private void openCsvPicker() {
@@ -238,6 +289,7 @@ public final class MainActivity extends Activity {
     }
 
     private void startDetectionService() {
+        detectionRequested = true;
         Intent intent = new Intent(this, DetectionService.class);
         if (Build.VERSION.SDK_INT >= 26) {
             startForegroundService(intent);
@@ -249,6 +301,7 @@ public final class MainActivity extends Activity {
 
     // REQ_APP_3.1.2_004
     private void stopDetection() {
+        detectionRequested = false;
         stopService(new Intent(this, DetectionService.class));
         updateButtons();
     }
