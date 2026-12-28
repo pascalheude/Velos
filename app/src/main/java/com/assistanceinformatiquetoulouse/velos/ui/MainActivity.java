@@ -34,6 +34,9 @@ public final class MainActivity extends Activity {
     private static final int REQUEST_LOCATION = 2;
     private static final int REQUEST_BACKGROUND_LOCATION = 3;
 
+    private TextView copyright;
+    private TextView email;
+    private TextView giturl;
     private Button importButton;
     private Button settingsButton;
     private Button startButton;
@@ -56,6 +59,12 @@ public final class MainActivity extends Activity {
         repository = ((VelosApplication) getApplication()).getRadarRepository();
         TextView banner = findViewById(R.id.app_banner);
         banner.setText(getString(R.string.app_banner, BuildConfig.VERSION_NAME));
+        copyright = findViewById(R.id.copyright);
+        copyright.setText(getString(R.string.copyright));
+        email = findViewById(R.id.email);
+        email.setText(getString(R.string.email));
+        giturl = findViewById(R.id.giturl);
+        giturl.setText(getString(R.string.giturl));
         importButton = findViewById(R.id.import_button);
         settingsButton = findViewById(R.id.settings_button);
         startButton = findViewById(R.id.start_button);
