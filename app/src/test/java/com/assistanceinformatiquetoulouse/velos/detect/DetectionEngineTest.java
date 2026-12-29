@@ -28,6 +28,7 @@ public class DetectionEngineTest {
                 Collections.singletonList(radar), parameters);
         assertNotNull(third.getSelectedRadar());
         assertEquals(1, third.getSelectedRadar().getId());
+        assertEquals(0, third.getIndexSelectedRadar());
     }
 
     @Test
@@ -37,6 +38,7 @@ public class DetectionEngineTest {
                 Collections.singletonList(radar), parameters);
         assertEquals(0.0, result.getInstantSpeedKmh(), 0.0);
         assertEquals(0.0, result.getSegmentLengthMeters(), 0.0);
+        assertEquals(-1, result.getIndexSelectedRadar());
     }
 
     @Test
