@@ -123,7 +123,8 @@ public final class DetectionService extends Service {
         AppParameters parameters = ((VelosApplication) getApplication()).getParameters();
         long periodMillis = 1000L / parameters.getFrequencyHz();
         executor = Executors.newSingleThreadScheduledExecutor();
-        executor.scheduleAtFixedRate(this::detectCycle, 0, periodMillis, TimeUnit.MILLISECONDS);
+        executor.scheduleWithFixedDelay(this::detectCycle, 0, periodMillis, TimeUnit.MILLISECONDS);
+        // executor.scheduleAtFixedRate(this::detectCycle, 0, periodMillis, TimeUnit.MILLISECONDS);
     }
 
     private void detectCycle() {

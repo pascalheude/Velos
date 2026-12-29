@@ -17,7 +17,7 @@ public final class RadarDbHelper extends SQLiteOpenHelper {
     public static final String DATABASE_NAME = "velos_radars.db";
     private static final String TABLE_NAME = "radars";
     private static final int DATABASE_VERSION = 1;
-    private static final String CREATE_TABLE = "CREATE TABLE " + TABLE_NAME + " ("
+    private static final String CREATE_TABLE = "CREATE TABLE IF NOT EXISTS " + TABLE_NAME + " ("
             + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
             + "latitude REAL NOT NULL, "
             + "longitude REAL NOT NULL, "
@@ -82,6 +82,7 @@ public final class RadarDbHelper extends SQLiteOpenHelper {
         try {
             db = SQLiteDatabase.openOrCreateDatabase(temporary.getAbsolutePath(), null);
             db.execSQL(CREATE_TABLE);
+            db.setVersion(DATABASE_VERSION);
             db.beginTransaction();
             for (Radar radar : radars) {
                 ContentValues values = new ContentValues();
