@@ -13,6 +13,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -160,6 +161,7 @@ public final class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        updateKeepScreenOn();
         updateButtons();
     }
 
@@ -168,6 +170,20 @@ public final class MainActivity extends Activity {
         unregisterReceiver(telemetryReceiver);
         unregisterReceiver(detectionStateReceiver);
         super.onDestroy();
+    }
+
+    private void updateKeepScreenOn() {
+        boolean standbyDisabled = ((VelosApplication) getApplication())
+                .getParameters()
+                .getScreenStandby();
+
+        if (standbyDisabled) {
+            getWindow().addFlags(
+                    WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        } else {
+            getWindow().clearFlags(
+                    WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        }
     }
 
     private void updateButtons() {
