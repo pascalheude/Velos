@@ -7,6 +7,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageManager;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -36,10 +37,14 @@ public final class MainActivity extends Activity {
     private static final int REQUEST_IMPORT = 1;
     private static final int REQUEST_LOCATION = 2;
     private static final int REQUEST_BACKGROUND_LOCATION = 3;
+    private static final String CSV_PREFS = "velos_csv_metadata";
+    private static final String CSV_DATE = "csv_date";
+    private static final String CSV_VERSION = "csv_version";
 
     private TextView copyright;
     private TextView email;
     private TextView giturl;
+    private TextView radarFile;
     private LinearLayout telemetryContainer;
     private TextView positionCourante;
     private TextView vitesseInstantanee;
@@ -53,6 +58,7 @@ public final class MainActivity extends Activity {
     private boolean importInProgress;
     private boolean restartRequired;
     private boolean detectionRequested;
+    private SharedPreferences prefs;
 
     private final BroadcastReceiver detectionStateReceiver = new BroadcastReceiver() {
         @Override
@@ -101,6 +107,7 @@ public final class MainActivity extends Activity {
         email.setText(getString(R.string.email));
         giturl = findViewById(R.id.giturl);
         giturl.setText(getString(R.string.giturl));
+        radarFile = findViewById(R.id.radar_file);
         importButton = findViewById(R.id.import_button);
         settingsButton = findViewById(R.id.settings_button);
         startButton = findViewById(R.id.start_button);
@@ -120,6 +127,15 @@ public final class MainActivity extends Activity {
         startButton.setOnClickListener(view -> onStartDetection());
         // REQ_APP_3.1.2_004
         stopButton.setOnClickListener(view -> stopDetection());
+        prefs = getSharedPreferences(CSV_PREFS, MODE_PRIVATE);
+        String csvVersion = prefs.getString(CSV_VERSION, null);
+        String csvDate = prefs.getString(CSV_DATE, null);
+        if ((csvVersion != null) && (csvDate != null)) {
+            radarFile.setText(String.format("Fichier radar v%s du %s", csvVersion, csvDate));
+        }
+        else {
+            radarFile.setTextSize(1);
+        }
         IntentFilter filter = new IntentFilter(DetectionService.ACTION_STATE_CHANGED);
         if (Build.VERSION.SDK_INT >= 33) {
             registerReceiver(detectionStateReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
@@ -191,6 +207,10 @@ public final class MainActivity extends Activity {
         if (requestCode == REQUEST_IMPORT && resultCode == RESULT_OK
                 && data != null && data.getData() != null) {
             importCsv(data.getData());
+            prefs.edit()
+                    .putString(CSV_DATE, CsvImporter.getDate())
+                    .putString(CSV_VERSION, CsvImporter.getVersion())
+                    .apply();
         }
     }
 

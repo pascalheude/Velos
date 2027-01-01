@@ -13,7 +13,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class CsvImporter {
+    private static volatile String date = "";
+    private static volatile String version = "";
     private CsvImporter() {
+    }
+
+    public static String getDate() {
+        return date;
+    }
+
+    public static String getVersion() {
+        return version;
     }
 
     // REQ_APP_4.1_002
@@ -68,12 +78,34 @@ public final class CsvImporter {
         return radars;
     }
 
+    private static void addRow(List<List<String>> rows, List<String> row) {
+        if (row.isEmpty()) {
+            return;
+        }
+
+        String firstValue = row.get(0).trim();
+
+        if (firstValue.startsWith("# Data=")) {
+            date = firstValue.substring("# Data=".length()).trim();
+            return;
+        }
+
+        if (firstValue.startsWith("# Version=")) {
+            version = firstValue.substring("# Version=".length()).trim();
+            return;
+        }
+
+        rows.add(row);
+    }
+
     private static List<List<String>> parse(String text) throws CsvImportException {
         String normalized = text.replace("\r\n", "\n").replace('\r', '\n');
         List<List<String>> rows = new ArrayList<>();
         List<String> row = new ArrayList<>();
         StringBuilder field = new StringBuilder();
         boolean inQuotes = false;
+        date = "";
+        version = "";
         for (int i = 0; i < normalized.length(); i++) {
             char current = normalized.charAt(i);
             if (inQuotes) {
@@ -94,7 +126,8 @@ public final class CsvImporter {
                 field.setLength(0);
             } else if (current == '\n') {
                 row.add(field.toString());
-                rows.add(row);
+                //rows.add(row);
+                addRow(rows, row);
                 row = new ArrayList<>();
                 field.setLength(0);
             } else {
@@ -106,7 +139,8 @@ public final class CsvImporter {
         }
         if (field.length() > 0 || !row.isEmpty()) {
             row.add(field.toString());
-            rows.add(row);
+            //rows.add(row);
+            addRow(rows, row);
         }
         return rows;
     }

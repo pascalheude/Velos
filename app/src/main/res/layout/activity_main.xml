@@ -48,6 +48,14 @@
         android:textColor="@color/medium_gray"
         android:textSize="11sp" />
 
+    <TextView
+        android:id="@+id/radar_file"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textColor="@color/medium_gray"
+        android:textSize="11sp" />
+
     <Button
         android:id="@+id/import_button"
         android:layout_width="wrap_content"
