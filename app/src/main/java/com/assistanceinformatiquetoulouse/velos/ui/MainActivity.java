@@ -129,14 +129,7 @@ public final class MainActivity extends Activity {
         // REQ_APP_3.1.2_004
         stopButton.setOnClickListener(view -> stopDetection());
         prefs = getSharedPreferences(CSV_PREFS, MODE_PRIVATE);
-        String csvVersion = prefs.getString(CSV_VERSION, null);
-        String csvDate = prefs.getString(CSV_DATE, null);
-        if ((csvVersion != null) && (csvDate != null)) {
-            radarFile.setText(String.format("Fichier radar v%s du %s", csvVersion, csvDate));
-        }
-        else {
-            radarFile.setTextSize(1);
-        }
+        updateRadarFile();
         IntentFilter filter = new IntentFilter(DetectionService.ACTION_STATE_CHANGED);
         if (Build.VERSION.SDK_INT >= 33) {
             registerReceiver(detectionStateReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
@@ -186,6 +179,17 @@ public final class MainActivity extends Activity {
         }
     }
 
+    private void updateRadarFile() {
+        String csvVersion = prefs.getString(CSV_VERSION, "");
+        String csvDate = prefs.getString(CSV_DATE, "");
+
+        if (!csvVersion.isEmpty() && !csvDate.isEmpty()) {
+            radarFile.setVisibility(View.VISIBLE);
+            radarFile.setText("Fichier radar " + csvVersion + " du " + csvDate);
+        } else {
+            radarFile.setVisibility(View.GONE);
+        }
+    }
     private void updateButtons() {
         boolean hasDatabase = repository.hasDatabase(this);
         boolean running = DetectionService.isRunning();
@@ -223,10 +227,6 @@ public final class MainActivity extends Activity {
         if (requestCode == REQUEST_IMPORT && resultCode == RESULT_OK
                 && data != null && data.getData() != null) {
             importCsv(data.getData());
-            prefs.edit()
-                    .putString(CSV_DATE, CsvImporter.getDate())
-                    .putString(CSV_VERSION, CsvImporter.getVersion())
-                    .apply();
         }
     }
 
@@ -237,9 +237,16 @@ public final class MainActivity extends Activity {
             try {
                 List<Radar> radars = CsvImporter.read(MainActivity.this, uri);
                 RadarDbHelper.replaceDatabase(MainActivity.this, radars);
+                String csvDate = CsvImporter.getDate();
+                String csvVersion = CsvImporter.getVersion();
                 runOnUiThread(() -> {
+                    prefs.edit()
+                            .putString(CSV_DATE, csvDate)
+                            .putString(CSV_VERSION, csvVersion)
+                            .apply();
                     importInProgress = false;
                     restartRequired = true;
+                    updateRadarFile();
                     Toast.makeText(MainActivity.this, R.string.import_success, Toast.LENGTH_LONG).show();
                     updateButtons();
                 });

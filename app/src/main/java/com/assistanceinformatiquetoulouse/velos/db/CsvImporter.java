@@ -85,8 +85,8 @@ public final class CsvImporter {
 
         String firstValue = row.get(0).trim();
 
-        if (firstValue.startsWith("# Data=")) {
-            date = firstValue.substring("# Data=".length()).trim();
+        if (firstValue.startsWith("# Date=")) {
+            date = firstValue.substring("# Date=".length()).trim();
             return;
         }
 
