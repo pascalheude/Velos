@@ -31,7 +31,8 @@ public final class ParameterStore {
                 getInt(properties, "warningSeconds", AppParameters.DEFAULT_WARNING_SECONDS),
                 getInt(properties, "maxSpeedKmh", AppParameters.DEFAULT_MAX_SPEED_KMH),
                 getInt(properties, "corridorMeters", AppParameters.DEFAULT_CORRIDOR_METERS),
-                getInt(properties, "maintainSeconds", AppParameters.DEFAULT_MAINTAIN_SECONDS));
+                getInt(properties, "maintainSeconds", AppParameters.DEFAULT_MAINTAIN_SECONDS),
+                getBoolean(properties, "standbyDisabled", true));
         return parameters.isValid() ? parameters : AppParameters.defaults();
     }
 
@@ -46,6 +47,7 @@ public final class ParameterStore {
         properties.setProperty("maxSpeedKmh", String.valueOf(parameters.getMaxSpeedKmh()));
         properties.setProperty("corridorMeters", String.valueOf(parameters.getCorridorMeters()));
         properties.setProperty("maintainSeconds", String.valueOf(parameters.getMaintainSeconds()));
+        properties.setProperty("standbyDisabled", String.valueOf(parameters.getScreenStandby()));
         try (FileOutputStream output = new FileOutputStream(file)) {
             properties.store(output, null);
         }
@@ -57,5 +59,10 @@ public final class ParameterStore {
         } catch (NumberFormatException exception) {
             return defaultValue;
         }
+    }
+
+    private boolean getBoolean(Properties properties, String key, boolean defaultValue) {
+        String value = properties.getProperty(key);
+        return value == null ? defaultValue : Boolean.parseBoolean(value);
     }
 }

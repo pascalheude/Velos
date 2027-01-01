@@ -13,7 +13,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 public class DetectionEngineTest {
-    private final AppParameters parameters = new AppParameters(1, 30, 150, 50, 2);
+    private final AppParameters parameters = new AppParameters(1, 30, 150, 50, 2, true);
     private final Radar radar = new Radar(1, 48.0, 2.0015, 2, "Test", "Est", 50);
 
     @Test

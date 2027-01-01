@@ -6,6 +6,7 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Switch;
 import android.widget.Toast;
 
 import com.assistanceinformatiquetoulouse.velos.R;
@@ -20,6 +21,7 @@ public final class SettingsActivity extends Activity {
     private EditText maxSpeedInput;
     private EditText corridorInput;
     private EditText maintainTimeInput;
+    private Switch standbySwitch;
     private Button saveButton;
     private AppParameters initialParameters;
 
@@ -32,6 +34,7 @@ public final class SettingsActivity extends Activity {
         maxSpeedInput = findViewById(R.id.max_speed_input);
         corridorInput = findViewById(R.id.corridor_input);
         maintainTimeInput = findViewById(R.id.maintain_time_input);
+        standbySwitch = findViewById(R.id.standby_switch);
         saveButton = findViewById(R.id.save_button);
         Button cancelButton = findViewById(R.id.cancel_button);
         initialParameters = ((VelosApplication) getApplication()).getParameters();
@@ -40,6 +43,7 @@ public final class SettingsActivity extends Activity {
         maxSpeedInput.setText(String.valueOf(initialParameters.getMaxSpeedKmh()));
         corridorInput.setText(String.valueOf(initialParameters.getCorridorMeters()));
         maintainTimeInput.setText(String.valueOf(initialParameters.getMaintainSeconds()));
+        standbySwitch.setChecked(initialParameters.getScreenStandby());
         TextWatcher watcher = new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence text, int start, int count, int after) {
@@ -59,6 +63,7 @@ public final class SettingsActivity extends Activity {
         maxSpeedInput.addTextChangedListener(watcher);
         corridorInput.addTextChangedListener(watcher);
         maintainTimeInput.addTextChangedListener(watcher);
+        standbySwitch.addTextChangedListener(watcher);
         // REQ_APP_2.2.2_008
         cancelButton.setOnClickListener(view -> finish());
         // REQ_APP_2.2.2_009
@@ -71,7 +76,8 @@ public final class SettingsActivity extends Activity {
                 || !warningTimeInput.getText().toString().equals(String.valueOf(initialParameters.getWarningSeconds()))
                 || !maxSpeedInput.getText().toString().equals(String.valueOf(initialParameters.getMaxSpeedKmh()))
                 || !corridorInput.getText().toString().equals(String.valueOf(initialParameters.getCorridorMeters()))
-                || !maintainTimeInput.getText().toString().equals(String.valueOf(initialParameters.getMaintainSeconds()));
+                || !maintainTimeInput.getText().toString().equals(String.valueOf(initialParameters.getMaintainSeconds()))
+                || (!standbySwitch.isChecked() ^ initialParameters.getScreenStandby());
         saveButton.setEnabled(modified);
     }
 
@@ -83,7 +89,8 @@ public final class SettingsActivity extends Activity {
                     Integer.parseInt(warningTimeInput.getText().toString().trim()),
                     Integer.parseInt(maxSpeedInput.getText().toString().trim()),
                     Integer.parseInt(corridorInput.getText().toString().trim()),
-                    Integer.parseInt(maintainTimeInput.getText().toString().trim()));
+                    Integer.parseInt(maintainTimeInput.getText().toString().trim()),
+                    standbySwitch.isChecked());
             if (!parameters.isValid()) {
                 Toast.makeText(this, "Paramètres invalides", Toast.LENGTH_LONG).show();
                 return;

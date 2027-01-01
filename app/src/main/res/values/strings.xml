@@ -12,6 +12,8 @@
     <string name="max_speed">VITESSE MAXIMALE (km/h)</string>
     <string name="corridor">COULOIR (m)</string>
     <string name="maintain_time">TEMPS DE MAINTIEN (s)</string>
+    <string name="veille_desactivee">VEILLE DÉSACTIVÉE</string>
+    <string name="veille_desactivee_description">Désactive la veille du téléphone</string>
     <string name="cancel">Annuler</string>
     <string name="save">Enregistrer</string>
     <string name="restart_message">Redémarrer l’application pour prendre en compte le nouveau fichier des radars</string>

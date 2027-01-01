@@ -6,20 +6,23 @@ public final class AppParameters {
     public static final int DEFAULT_MAX_SPEED_KMH = 150;
     public static final int DEFAULT_CORRIDOR_METERS = 50;
     public static final int DEFAULT_MAINTAIN_SECONDS = 2;
+    public static final boolean DEFAULT_SCREEN_STANDBY = true;
 
     private final int frequencyHz;
     private final int warningSeconds;
     private final int maxSpeedKmh;
     private final int corridorMeters;
     private final int maintainSeconds;
+    private final boolean screenStandby;
 
     public AppParameters(int frequencyHz, int warningSeconds, int maxSpeedKmh,
-                         int corridorMeters, int maintainSeconds) {
+                         int corridorMeters, int maintainSeconds, boolean screenStandby) {
         this.frequencyHz = frequencyHz;
         this.warningSeconds = warningSeconds;
         this.maxSpeedKmh = maxSpeedKmh;
         this.corridorMeters = corridorMeters;
         this.maintainSeconds = maintainSeconds;
+        this.screenStandby = screenStandby;
     }
 
     public static AppParameters defaults() {
@@ -28,7 +31,8 @@ public final class AppParameters {
                 DEFAULT_WARNING_SECONDS,
                 DEFAULT_MAX_SPEED_KMH,
                 DEFAULT_CORRIDOR_METERS,
-                DEFAULT_MAINTAIN_SECONDS);
+                DEFAULT_MAINTAIN_SECONDS,
+                DEFAULT_SCREEN_STANDBY);
     }
 
     public boolean isValid() {
@@ -58,4 +62,5 @@ public final class AppParameters {
     public int getMaintainSeconds() {
         return maintainSeconds;
     }
+    public boolean getScreenStandby() { return screenStandby; }
 }
